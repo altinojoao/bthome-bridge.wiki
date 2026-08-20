@@ -1,49 +1,56 @@
-# Como funciona
+# Instalação
 
-## 1. O comando emite
+## Descarregar
 
-Ao carregar no botão, ele transmite um pacote Bluetooth em difusão — não
-estabelece ligação com ninguém. O formato é BTHome v2, um padrão aberto, sete
-bytes:
+Vá à [última Release](../../releases/latest) e descarregue o
+`app-debug.apk`.
 
-```
-40   00 23   01 64   3A 01
-|    |       |       |
-|    |       |       +-- 0x3A botão, 0x01 = clique simples
-|    |       +---------- 0x01 bateria, 0x64 = 100 %
-|    +------------------ 0x00 ID de pacote, 0x23 = 35
-+----------------------- cabeçalho: bit 0 encriptação, bits 5-7 versão
-```
+O APK é de depuração, assinado com a chave de debug — serve para uso pessoal,
+não para a Play Store.
 
-Sem encriptação por omissão. Como o botão não sabe se alguém o ouviu, repete
-o mesmo pacote cerca de vinte vezes ao longo de um ou dois segundos.
+## Instalar
 
-## 2. O telemóvel ouve
+Abra o ficheiro descarregado. O Android vai pedir para autorizar a instalação
+de fontes desconhecidas — aceite apenas para esta instalação, não é preciso
+deixar a definição ativa.
 
-O `BluetoothLeScanner` do Android aceita um `PendingIntent` em vez de um
-callback ativo. O registo fica guardado no subsistema Bluetooth do sistema
-operativo, não dentro da app — é o próprio Android que acorda o processo
-quando chega um anúncio correspondente.
+## Antes de confiar nisto
 
-Por isso funciona com a app fechada e o ecrã apagado. Um `ScanFilter` é
-obrigatório neste modo; aqui filtra pelo service data BTHome (`0xFCD2`) e
-pelo endereço do comando.
+Vá às definições de bateria do Android e ponha a app em **sem restrições**. A
+Samsung e a Xiaomi matam processos em segundo plano de forma agressiva, e é
+essa a causa mais comum de cliques perdidos.
 
-## 3. A app distingue clique de eco
+## Configurar
 
-O ID de pacote (objeto `0x00`) mantém-se constante em todas as repetições do
-mesmo clique e só muda no clique seguinte. A app compara com o último que
-viu; se for igual, ignora.
+1. Abrir a app e conceder as permissões pedidas (Bluetooth e, em versões mais
+   antigas do Android, localização).
+2. **Detetar o comando** e carregar no botão durante a procura.
+3. Escolher o comando na lista apresentada.
+4. Preencher o endereço a chamar para os tipos de clique que interessam.
+   Pode deixar em branco os que não usa.
+5. **Começar a ouvir.**
 
-Esse último ID é guardado em disco, não em memória — o Android mata e
-reinicia o processo entre cliques, e a memória não sobreviveria a isso.
+## Marcadores disponíveis no endereço
 
-## 4. A app dispara o pedido
+| Marcador | Valor |
+|---|---|
+| `{evento}` | nome do clique (ex. "Clique duplo") |
+| `{codigo}` | código numérico do evento |
+| `{botao}` | índice do botão, para comandos com mais de um |
+| `{mac}` | endereço do dispositivo |
+| `{bateria}` | percentagem de bateria |
+| `{rssi}` | força do sinal, em dBm |
 
-Identificado o tipo de clique (simples, duplo, triplo, longo), a app consulta
-o endereço configurado para esse tipo e faz o pedido HTTP — GET ou POST,
-conforme escolhido. Usa a rede que o telemóvel tiver disponível, wi-fi ou
-dados móveis.
+Em POST, se não indicar corpo, é enviado automaticamente um JSON com todos
+estes campos.
 
-Ver [Ativar um cenário Shelly](Ativar-um-cenário-Shelly) para o caso mais
-comum de destino.
+## Testar antes de confiar
+
+1. Com a app aberta, configure um endereço simples — por exemplo um tópico
+   [ntfy.sh](https://ntfy.sh) — e carregue no comando. Deve aparecer
+   `-> HTTP 200` no registo.
+2. Bloqueie o telemóvel, espere alguns minutos, carregue novamente.
+3. Repita ao fim de várias horas.
+4. Repita fora de casa, com dados móveis em vez de wi-fi.
+
+Só depois destes quatro passarem vale a pena confiar na app para algo real.
