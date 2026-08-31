@@ -44,6 +44,15 @@ essa a causa mais comum de cliques perdidos.
 Em POST, se não indicar corpo, é enviado automaticamente um JSON com todos
 estes campos.
 
+## Explorar a interface
+
+Cada bloco da app (Escuta, Comandos, Configuração, Registo...) tem um "?"
+junto ao título — toque para ver uma explicação curta do que aquele bloco
+faz, sem sair do ecrã.
+
+O botão 📑 no topo abre um ecrã com um interruptor por bloco, para
+esconder os que não usa e manter o ecrã principal mais limpo.
+
 ## Testar antes de confiar
 
 1. Com a app aberta, configure um endereço simples — por exemplo um tópico

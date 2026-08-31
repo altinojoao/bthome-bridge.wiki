@@ -45,9 +45,31 @@ consulte as notas técnicas no código-fonte.
 
 ### O comando está emparelhado com encriptação, o que acontece?
 
-As tramas chegam ilegíveis e o registo da app indica isso explicitamente.
-Não há forma de decifrar sem a chave de emparelhamento. É preciso
-desemparelhar o comando de outras apps Shelly para voltar a anúncios abertos.
+A app consegue decifrar as tramas (AES-128-CCM), mas precisa da chave de
+32 caracteres hex introduzida manualmente no comando associado. Sem essa
+chave, as tramas chegam ilegíveis e são descartadas — o registo não mostra
+nada de útil sobre esses cliques.
+
+A chave só é exposta pela Shelly através de ferramentas de debug BLE, não
+pela app normal. Sem ela, é preciso desemparelhar o comando de outras apps
+Shelly para voltar a anúncios abertos.
+
+### Posso alertar quando um comando sai de alcance?
+
+Sim, por comando: um alerta dispara se não chegar nenhum sinal (clique ou
+anúncio) durante um tempo configurável, ou se o RSSI recebido for mais
+fraco que um limite configurável. Requer que o comando tenha o modo
+beacon ativado — sem beacon, o único sinal é o próprio clique, o que não
+permite distinguir "fora de alcance" de "não foi premido".
+
+O alerta pode ficar sempre ativo ou só dentro de uma agenda semanal
+configurável por dia.
+
+### É possível reagir a uma sequência de cliques, não só a um isolado?
+
+Sim — um perfil pode ter o modo combinação ligado, que espera por uma
+sequência específica (ex.: duplo → simples → longo) dentro de uma janela
+de tempo configurável, em vez de reagir a cada clique isoladamente.
 
 ### Como sei que tipo de comando tenho?
 

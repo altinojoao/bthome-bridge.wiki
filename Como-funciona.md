@@ -15,7 +15,10 @@ bytes:
 +----------------------- cabeçalho: bit 0 encriptação, bits 5-7 versão
 ```
 
-Sem encriptação por omissão. Como o botão não sabe se alguém o ouviu, repete
+Sem encriptação por omissão — se o comando tiver "Segurança / conexão
+Bluetooth segura" ativada na app Shelly, o corpo da trama vem cifrado em
+AES-128-CCM, e a app só o consegue ler se lhe for dada a chave manualmente
+(ver [Perguntas frequentes](Perguntas-frequentes)). Como o botão não sabe se alguém o ouviu, repete
 o mesmo pacote cerca de vinte vezes ao longo de um ou dois segundos.
 
 ## 2. O telemóvel ouve
