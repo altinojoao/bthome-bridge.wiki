@@ -1,12 +1,20 @@
 # Ativar um cenário Shelly
 
-## O endereço
+## O pedido
 
 ```
-https://shelly-XX-eu.shelly.cloud/scene/manual_run?id=SCENE_ID&auth_key=YOUR_AUTH_KEY
+POST https://shelly-XX-eu.shelly.cloud/scene/manual_run
+Content-Type: application/x-www-form-urlencoded
+
+id=SCENE_ID&auth_key=YOUR_AUTH_KEY
 ```
 
-Método **GET**.
+Método **POST**, com `id` e `auth_key` no **corpo** do pedido — nunca na
+URL. Uma auth key na *query string* fica exposta em qualquer sítio por onde
+essa URL passe: logs de proxy, histórico de DNS/CDN, ou um
+*man-in-the-middle* que capture a URL completa. Repetir essa URL captada
+bastaria para disparar cenários com a conta comprometida — o corpo do
+pedido não sofre dessa exposição da mesma forma.
 
 - **`shelly-XX-eu...`** — endereço do seu servidor. Está na app Shelly, em
   Definições de utilizador → Authorization cloud key.
@@ -28,7 +36,7 @@ Não a partilhe, não a deixe visível em capturas de ecrã.
 
 ## Porque não precisa de gateway físico
 
-O GET não passa pelo sistema de eventos BLU da Shelly — vai diretamente à
+O pedido não passa pelo sistema de eventos BLU da Shelly — vai diretamente à
 cloud a pedir "executa o cenário X". A cloud verifica a auth key e executa;
 não pergunta de onde veio o pedido nem que dispositivo o originou.
 
@@ -53,6 +61,10 @@ o tipo de clique. A distinção acontece antes de sair do telemóvel.
 
 ## Testar
 
-Cole o endereço completo no browser do telemóvel antes de o pôr na app. Se o
-cenário disparar, o endereço está correto e qualquer falha posterior é da
-configuração da app, não do endereço.
+Configure o campo de ação com um método POST e confirme na app que o cenário
+dispara ao clicar. Um pedido POST com corpo não se testa colando um endereço
+no browser (isso só funciona para GET) — e mesmo que funcionasse, colar a
+auth key na barra de endereço do browser deixá-la-ia gravada no histórico,
+o mesmo problema que o POST resolve. Se precisar de confirmar o pedido fora
+da app, use uma ferramenta que permita definir o corpo (como `curl -d`), não
+o browser.
