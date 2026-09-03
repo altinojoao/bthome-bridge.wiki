@@ -48,5 +48,9 @@ o endereço configurado para esse tipo e faz o pedido HTTP — GET ou POST,
 conforme escolhido. Usa a rede que o telemóvel tiver disponível, wi-fi ou
 dados móveis.
 
+Se o comando tiver "Incluir localização" ativado, a app pede a posição atual
+do telemóvel antes de montar o pedido, preenchendo `{lat}`/`{lon}` — ver
+[Localização e mapa de trajeto](Localização-e-mapa-de-trajeto).
+
 Ver [Ativar um cenário Shelly](Ativar-um-cenário-Shelly) para o caso mais
 comum de destino.

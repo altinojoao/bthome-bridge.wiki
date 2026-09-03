@@ -23,7 +23,10 @@ essa a causa mais comum de cliques perdidos.
 ## Configurar
 
 1. Abrir a app e conceder as permissões pedidas (Bluetooth e, em versões mais
-   antigas do Android, localização).
+   antigas do Android, localização). Esta permissão de localização é exigida
+   pelo próprio sistema para o scan Bluetooth funcionar — é diferente da
+   permissão de localização pedida mais tarde, só se ativar
+   [marcadores de localização ou o mapa de trajeto](Localização-e-mapa-de-trajeto).
 2. **Detetar o comando** e carregar no botão durante a procura.
 3. Escolher o comando na lista apresentada.
 4. Preencher o endereço a chamar para os tipos de clique que interessam.

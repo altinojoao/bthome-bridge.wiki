@@ -32,6 +32,17 @@ Sem o comando ter o modo beacon ativado, o único sinal possível é o
 próprio clique — não há forma de a app distinguir "fora de alcance" de
 "simplesmente não foi premido" nesse caso.
 
+## Localização é do telemóvel, não do comando
+
+Os marcadores `{lat}`/`{lon}` e o mapa de trajeto usam a posição do
+telemóvel no momento do clique ou anúncio — o comando Bluetooth em si
+não tem GPS. Se o telemóvel não estiver junto ao comando nesse
+instante, a localização registada é a do telemóvel, não a do botão.
+
+O mapa (tiles OpenStreetMap) precisa de rede para ser desenhado, mesmo
+que a app em si não dependa de rede para abrir — só os marcadores já
+registados aparecem sem rede, sobre um fundo em branco.
+
 ## Não substitui um gateway fixo
 
 Para sensores e comandos que ficam sempre em casa, um dispositivo

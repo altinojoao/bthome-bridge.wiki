@@ -75,3 +75,17 @@ de tempo configurável, em vez de reagir a cada clique isoladamente.
 
 O modelo aparece no ecrã principal depois de o detetar, junto com o
 endereço. Um BLU Button 1 aparece como `SBBT-002C`.
+
+### Posso ver onde estava quando cliquei no comando?
+
+Sim — ative "Incluir localização" nesse comando e os cliques passam a
+ficar marcados num mapa, com data, hora e um link para abrir a
+localização numa app de mapas externa. Ver
+[Localização e mapa de trajeto](Localização-e-mapa-de-trajeto).
+
+### O mapa abre mas fica em branco, sem desenhar nada
+
+O mapa usa OpenStreetMap, que precisa de rede para desenhar as
+imagens do mapa-base — confirme que o telemóvel tem wi-fi ou dados
+móveis ativos nesse momento. Os marcadores dos cliques já registados
+continuam visíveis mesmo sem rede, só o fundo do mapa fica em branco.
