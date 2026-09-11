@@ -1,59 +1,36 @@
 # Limitações
 
-## Só Android
+## Gateway móvel, não fixo
 
-O iOS bloqueia o scan em segundo plano de anúncios Bluetooth não
-conectáveis, em qualquer app ou navegador. Não há forma de portar esta
-abordagem — um gateway em iOS teria de ficar sempre em primeiro plano, o
-que na prática inviabiliza o uso normal do telemóvel.
+A app funciona enquanto o telemóvel (e o beacon) estão em alcance um do outro (~100 m em campo aberto, menos com paredes). Para sensores fixos em casa, um gateway físico (Shelly Plus, dongle BLU) é mais adequado.
 
-## APK de depuração
+## Dependência de segundo plano do Android
 
-O `.apk` disponibilizado é assinado com a chave de debug do projeto, não
-com uma chave de produção. Serve para uso pessoal; não está preparado
-para a Play Store.
+O Android pode restringir scans BLE e pedidos GPS em segundo plano, especialmente em fabricantes com gestão agressiva de bateria (Samsung, Xiaomi, OnePlus). Sem a configuração "Sem restrições" na bateria, podem perder-se cliques e pontos GPS.
 
-## Custo de bateria
+## Cenários de trajeto: requisitos de cobertura
 
-Usa `SCAN_MODE_LOW_LATENCY` para não perder cliques — é o modo de scan
-Bluetooth mais caro do Android. Não há forma de o desligar sem arriscar
-perder cliques enquanto a app não está em primeiro plano.
+Para detetar um percurso corretamente:
 
-## Comandos com encriptação exigem a chave manualmente
+- O beacon tem de estar em alcance BLE durante **pelo menos parte** do percurso
+- Com 1 beacon a 90 km/h num percurso de 500 m, há ~4 pontos GPS — funciona mas no limite. A partir de 2 beacons é mais robusto
+- Percursos muito curtos (< 200 m) a alta velocidade (> 70 km/h) podem ter pontos GPS insuficientes
+- Em zonas urbanas densas (GPS com multipath), o raio mínimo de 40 m pode ser insuficiente — aumente para 60–80 m
 
-A app decifra tramas AES-128-CCM, mas só se a chave de 32 caracteres hex
-for introduzida manualmente em cada comando — a Shelly não a expõe pela
-app normal, só por ferramentas de debug BLE. Sem essa chave, as tramas
-desse comando são descartadas silenciosamente.
+## Precisão GPS
 
-## Alarme de fora de alcance depende do modo beacon
+- **Campo aberto:** 5–15 m típico após estabilização
+- **Zona urbana (edifícios altos):** 15–80 m (multipath)
+- **GPS "frio" (primeira leitura):** até 300 m — o GPS adaptativo por RSSI mantém o GPS aquecido em movimento para minimizar este efeito
 
-Sem o comando ter o modo beacon ativado, o único sinal possível é o
-próprio clique — não há forma de a app distinguir "fora de alcance" de
-"simplesmente não foi premido" nesse caso.
+## OSRM público
 
-## Localização é do telemóvel, não do comando
+O cálculo de rotas usa o servidor público `router.project-osrm.org` — gratuito, sem chave, mas sujeito à política de uso do projeto (não usar excessivamente). Adequado para uso pontual ao criar cenários. Não há garantia de disponibilidade.
 
-Os marcadores `{lat}`/`{lon}` e o mapa de trajeto usam a posição do
-telemóvel no momento do clique ou anúncio — o comando Bluetooth em si
-não tem GPS. Se o telemóvel não estiver junto ao comando nesse
-instante, a localização registada é a do telemóvel, não a do botão.
+## Sem suporte a iOS
 
-O mapa (tiles OpenStreetMap) precisa de rede para ser desenhado, mesmo
-que a app em si não dependa de rede para abrir — só os marcadores já
-registados aparecem sem rede, sobre um fundo em branco.
+A API de scan BLE em segundo plano no iOS tem restrições que tornam esta abordagem inviável. A app é exclusivamente Android.
 
-## Não substitui um gateway fixo
+## Encriptação BTHome
 
-Para sensores e comandos que ficam sempre em casa, um dispositivo
-Shelly Plus/Pro/Gen3 ou a dongle BLU Gateway continuam a ser a resposta
-mais simples e sem depender da bateria/presença do telemóvel. Este
-projeto serve especificamente dispositivos BLU que andam consigo, fora
-do alcance de um gateway fixo.
-
-## `manual_run` não aceita parâmetros
-
-O endpoint de cenário (ver [Ativar um cenário Shelly](Ativar-um-cenário-Shelly))
-só recebe o ID do cenário a correr — não é possível passar dados
-adicionais nesse pedido. Para comportamentos diferentes por tipo de
-clique são precisos vários cenários, um por ID.
+Comandos com encriptação AES-128-CCM requerem que a chave esteja configurada na app. Sem a chave correta, os eventos são ignorados silenciosamente.
